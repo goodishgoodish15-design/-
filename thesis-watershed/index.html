@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>研究思路地图</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<style>
+:root{
+  --paper:#FFFFFF;
+  --paper-2:#F3F6F5;
+  --ink:#17322E;
+  --muted:#5A716B;
+  --contour:#B9CBC3;
+  --ridge:#6E4A7E;
+  --water:#2F6F9F;
+  --sun:#C7861A;
+  --good:#3E7D5A;
+  --line:rgba(23,50,46,.14);
+  --kai:"LXGW WenKai","LXGW WenKai Screen","Kaiti SC","STKaiti","KaiTi",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+  --wide:1080px;
+  --text:700px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--water)}
+:focus-visible{outline:2px solid var(--water);outline-offset:3px;border-radius:4px}
+.ico{width:28px;height:28px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico.lg{width:40px;height:40px}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
+.hero-inner{max-width:var(--wide);margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
+.hero h1{font:400 clamp(34px,4.6vw,54px)/1.25 var(--kai);margin:0;letter-spacing:.01em}
+.hero .sub{font:400 clamp(16px,1.8vw,20px)/1.5 var(--kai);color:var(--muted);margin:12px 0 0}
+.hero .lede{font:400 20px/1.7 var(--kai);margin:18px 0 0;max-width:30em}
+.hero .meta{color:var(--muted);font-size:13px;margin-top:22px}
+.trail{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px}
+.trail h2{font:400 17px/1.4 var(--kai);margin:2px 4px 6px}
+.trail .hint{font-size:12.5px;color:var(--muted);margin:0 4px 6px}
+#trailSvg{width:100%;height:auto;display:block}
+.legend-inline svg{flex:none}
+.team-line{fill:none;stroke-width:2.2;stroke-linecap:round;transition:opacity .2s,stroke-width .2s;cursor:pointer}
+.trail.focus .team-line{opacity:.18}
+.trail.focus .team-line.on{opacity:1;stroke-width:3.4}
+.trail.focus .marks g{opacity:.15}
+.trail.focus .marks g.on{opacity:1}
+.team-key{display:flex;flex-wrap:wrap;gap:6px;margin:6px 4px 4px}
+.team-key button{font:13px var(--sans);border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:3px 10px 3px 8px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.team-key button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.team-key i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.story{min-height:64px;font-size:14px;line-height:1.65;margin:4px 4px 6px;color:var(--ink)}
+.legend-inline{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:2px 4px 8px}
+.legend-inline span{display:flex;align-items:center;gap:5px}
+
+/* ---------- layout ---------- */
+main{max-width:var(--wide);margin:0 auto;padding:0 24px 80px}
+section{padding:64px 0 8px;scroll-margin-top:12px}
+.sec-head{display:flex;align-items:center;gap:14px;margin:0 0 22px}
+.sec-head svg{width:44px;height:44px;flex:none}
+.sec-head h2{font:400 34px/1.25 var(--kai);margin:0}
+.sec-head p{margin:0;color:var(--muted);font-size:14px}
+.prose{max-width:var(--text)}
+.prose p{margin:0 0 14px}
+.kai{font-family:var(--kai)}
+
+/* side nav */
+.sidenav{position:fixed;right:18px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:6px;z-index:5}
+.sidenav a{display:flex;align-items:center;justify-content:flex-end;gap:8px;text-decoration:none;color:var(--muted);font-size:12px}
+.sidenav a span{opacity:0;transition:opacity .2s;background:var(--paper);padding:0 4px;border-radius:4px}
+.sidenav a:hover span,.sidenav a:focus-visible span,.sidenav a.active span{opacity:1}
+.sidenav a b{width:18px;height:2px;background:var(--contour);border-radius:2px;transition:width .2s,background .2s}
+.sidenav a.active b{width:30px;background:var(--ink)}
+@media (max-width:1180px){.sidenav{display:none}}
+
+/* core statement */
+.core{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:8px}
+.core div{padding:22px 18px;border-right:1px solid var(--line);position:relative}
+.core div:last-child{border-right:0}
+.core div:not(:last-child)::after{content:"";position:absolute;right:-7px;top:50%;width:12px;height:12px;border-top:1.6px solid var(--ink);border-right:1.6px solid var(--ink);transform:translateY(-50%) rotate(45deg);background:var(--paper)}
+.core h3{font:400 22px/1.3 var(--kai);margin:10px 0 6px}
+.core p{margin:0;font-size:14.5px;color:var(--muted)}
+
+/* why */
+.asks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:8px 0 34px}
+.ask{display:flex;gap:12px}
+.ask h3{font:600 15.5px/1.5 var(--sans);margin:0 0 2px}
+.ask p{margin:0;font-size:14px;color:var(--muted)}
+.venn-wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:30px;align-items:center}
+.venn svg{width:100%;height:auto}
+.venn circle{cursor:pointer;transition:fill-opacity .2s}
+.venn-note{border-left:2px solid var(--ridge);padding:4px 0 4px 16px;min-height:150px}
+.venn-note h3{font:400 21px/1.4 var(--kai);margin:0 0 6px}
+.venn-note p{margin:0 0 6px;font-size:14.5px}
+.venn-note .miss{color:var(--muted)}
+
+/* evolution */
+.evo{position:relative;margin:6px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0}
+.evo::before{content:"";position:absolute;left:8px;right:8px;top:21px;height:2px;background:var(--contour)}
+.evo li{position:relative;padding:0 10px 0 0}
+.evo .dot{width:44px;height:44px;border-radius:50%;background:var(--paper);border:1.6px solid var(--ink);display:grid;place-items:center;position:relative}
+.evo li.now .dot{background:var(--ink);color:var(--paper)}
+.evo .date{font-size:12.5px;color:var(--muted);margin-top:10px}
+.evo h4{font:400 17px/1.35 var(--kai);margin:2px 0 4px}
+.evo p{font-size:13.5px;margin:0;color:var(--muted);line-height:1.6}
+
+/* what */
+.rq{font:400 25px/1.6 var(--kai);max-width:32em;margin:0 0 26px}
+.hyp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.hyp article{padding:20px 22px 20px 0;border-bottom:1px solid var(--line);display:flex;gap:14px}
+.hyp article:nth-child(odd){border-right:1px solid var(--line)}
+.hyp article:nth-child(even){padding-left:22px}
+.hyp .tag{font:400 30px/1 var(--kai);color:var(--ridge);min-width:42px}
+.hyp h3{font:600 15.5px/1.5 var(--sans);margin:0 0 4px}
+.hyp p{margin:0;font-size:14px;color:var(--muted)}
+
+/* legend */
+.legend-groups{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:30px;align-items:start}
+.lg-group{margin-bottom:20px}
+.lg-group h3{font:400 18px/1.4 var(--kai);margin:0 0 8px;color:var(--muted)}
+.lg-items{display:flex;flex-wrap:wrap;gap:8px}
+.lg-items button{display:flex;align-items:center;gap:8px;font:14px var(--sans);color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:10px;padding:7px 12px 7px 9px;cursor:pointer;transition:background .15s,border-color .15s}
+.lg-items button:hover{background:var(--paper-2)}
+.lg-items button[aria-pressed="true"]{border-color:var(--ink);background:#fff}
+.lg-items .ico{width:24px;height:24px}
+.drawer{position:sticky;top:20px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 20px 16px;min-height:280px}
+.drawer .ico{width:56px;height:56px;color:var(--ridge)}
+.drawer h3{font:400 24px/1.3 var(--kai);margin:8px 0 10px}
+.drawer dl{margin:0}
+.drawer dt{font-size:12.5px;color:var(--muted);margin-top:10px}
+.drawer dd{margin:2px 0 0;font-size:14.5px;line-height:1.65}
+
+/* theory explorer */
+.explorer{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:34px}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 14px}
+.seg button{font:14px var(--sans);border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:6px 14px 6px 10px;display:flex;gap:6px;align-items:center;cursor:pointer}
+.seg button .ico{width:20px;height:20px}
+.seg button[aria-pressed="true"]{background:var(--ridge);border-color:var(--ridge);color:#fff}
+.pred{width:100%;border-collapse:collapse;font-size:14px}
+.pred td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.pred td:first-child{width:38%}
+.pred .name{font-weight:600}
+.pred .src{font-size:12.5px;color:var(--muted)}
+.gauge{position:relative;height:22px;background:linear-gradient(90deg,rgba(47,111,159,.18),rgba(47,111,159,0) 49%,rgba(199,134,26,0) 51%,rgba(199,134,26,.2));border-radius:999px}
+.gauge::before{content:"";position:absolute;left:50%;top:3px;bottom:3px;width:1px;background:var(--muted)}
+.gauge i{position:absolute;top:3px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);transition:left .35s cubic-bezier(.2,.8,.2,1),background .3s}
+.gauge-scale{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:4px}
+.pred .why{font-size:13px;color:var(--muted);margin-top:4px}
+.hex-wrap svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto}
+.hex-wrap .facet{cursor:pointer;transition:fill .2s}
+.hex-note{margin-top:10px;min-height:150px}
+.hex-note h3{font:400 21px/1.4 var(--kai);margin:0 0 4px}
+.hex-note .pill{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;margin-right:6px;border:1px solid currentColor}
+.hex-note p{margin:6px 0;font-size:14.5px}
+
+/* how */
+.steps{list-style:none;padding:0;margin:0 0 30px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;counter-reset:s}
+.steps li{border-top:3px solid var(--contour);padding:14px 14px 0 0}
+.steps button{all:unset;cursor:pointer;display:block;width:100%}
+.steps button:focus-visible{outline:2px solid var(--water);outline-offset:4px}
+.steps li.on{border-top-color:var(--ink)}
+.steps .n{font:400 15px var(--kai);color:var(--muted)}
+.steps h3{font:400 19px/1.35 var(--kai);margin:6px 0 0;display:flex;gap:8px;align-items:center}
+.step-detail{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-bottom:34px}
+.step-detail h4{font:400 21px/1.4 var(--kai);margin:0 0 8px}
+.step-detail p,.step-detail li{font-size:14.5px}
+.step-detail ul{padding-left:18px;margin:6px 0}
+.step-detail svg{width:100%;height:auto}
+
+.eq{font:400 clamp(18px,2.4vw,26px)/1.9 "Cambria Math","STIX Two Math","Times New Roman",serif;background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px;overflow-x:auto;white-space:nowrap}
+.eq .t{border-bottom:2px dotted var(--contour);cursor:help;padding:0 2px;border-radius:3px}
+.eq .t:hover,.eq .t:focus{background:var(--paper-2);border-bottom-color:var(--ridge);outline:none}
+.eq-note{min-height:52px;font-size:14.5px;margin:12px 2px 0;color:var(--ink)}
+.eq-note b{font-family:var(--kai);font-weight:400;font-size:17px;margin-right:6px}
+
+.aggr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;margin-top:40px;align-items:start}
+.dim{display:grid;grid-template-columns:24px 64px 1fr 44px;gap:10px;align-items:center;margin:10px 0;font-size:14px}
+.dim input{width:100%;accent-color:var(--ink)}
+.dim output{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted)}
+.aggr-meter{position:relative;height:120px}
+.aggr-meter svg{width:100%;height:100%}
+.aggr-read{font:400 22px/1.4 var(--kai);margin-top:6px}
+
+/* data */
+.timeline svg{width:100%;height:auto}
+.tl-note{min-height:46px;font-size:14.5px;margin-top:6px}
+.chart-wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:30px;align-items:center;margin-top:36px}
+.chart-wrap svg{width:100%;height:auto}
+.bar{transition:opacity .2s}
+.chart-wrap .seg{margin-bottom:6px}
+
+/* evidence */
+.evid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px}
+.evid article{display:flex;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.evid h3{font:600 15px/1.5 var(--sans);margin:0}
+.evid .ref{font-size:13px;color:var(--muted)}
+.evid p{margin:4px 0 0;font-size:14px}
+
+/* risks */
+.risk-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px}
+.risk{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.risk .lvl{flex:none;width:46px;font-size:12px;text-align:center;border-radius:6px;padding:2px 0;height:fit-content;margin-top:3px}
+.lvl.h{background:rgba(110,74,126,.16);color:var(--ridge)}
+.lvl.m{background:rgba(199,134,26,.16);color:#8a5d10}
+.lvl.l{background:rgba(62,125,90,.14);color:var(--good)}
+.risk h3{font:600 14.5px/1.5 var(--sans);margin:0}
+.risk p{margin:2px 0 0;font-size:13.5px;color:var(--muted)}
+.todo{list-style:none;padding:0;margin:0}
+.todo li{border-bottom:1px solid var(--line)}
+.todo label{display:flex;gap:12px;padding:11px 0;cursor:pointer;font-size:14.5px}
+.todo input{appearance:none;width:20px;height:20px;border:1.6px solid var(--ink);border-radius:6px;flex:none;margin-top:3px;display:grid;place-items:center;cursor:pointer}
+.todo input:checked{background:var(--good);border-color:var(--good)}
+.todo input:checked::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translateY(-1px)}
+.todo input:checked + span{color:var(--muted);text-decoration:line-through}
+.todo-count{font-size:13px;color:var(--muted);margin-top:8px}
+
+/* recap */
+.recap{background:var(--ink);color:var(--paper);border-radius:18px;padding:40px 44px;margin-top:20px;position:relative;overflow:hidden}
+.recap h2{font:400 30px/1.3 var(--kai);margin:0 0 16px}
+.recap p{font:400 19px/1.95 var(--kai);max-width:40em;margin:0 0 12px}
+.recap svg.topo-r{position:absolute;right:-60px;bottom:-60px;width:420px;opacity:.18}
+footer{max-width:var(--wide);margin:0 auto;padding:24px;color:var(--muted);font-size:13px}
+
+/* responsive */
+@media (max-width:900px){
+  .hero-inner,.venn-wrap,.legend-groups,.explorer,.step-detail,.aggr,.chart-wrap,.risk-grid{grid-template-columns:1fr}
+  .asks,.core{grid-template-columns:1fr}
+  .core div{border-right:0;border-bottom:1px solid var(--line)}
+  .core div:not(:last-child)::after{display:none}
+  .hyp,.evid{grid-template-columns:1fr}
+  .hyp article:nth-child(odd){border-right:0}
+  .hyp article:nth-child(even){padding-left:0}
+  .evo{grid-template-columns:1fr 1fr;row-gap:24px}
+  .evo::before{display:none}
+  .steps{grid-template-columns:1fr 1fr}
+  .drawer{position:static}
+  .recap{padding:28px 22px}
+}
+</style>
+</head>
+<body>
+
+<nav class="sidenav" aria-label="章节">
+  <a href="#core"><span>一句话</span><b></b></a>
+  <a href="#why"><span>为什么</span><b></b></a>
+  <a href="#evolution"><span>思路演进</span><b></b></a>
+  <a href="#what"><span>研究什么</span><b></b></a>
+  <a href="#legend"><span>概念图例</span><b></b></a>
+  <a href="#theory"><span>理论</span><b></b></a>
+  <a href="#how"><span>怎么做</span><b></b></a>
+  <a href="#data"><span>数据</span><b></b></a>
+  <a href="#evidence"><span>现实证据</span><b></b></a>
+  <a href="#risks"><span>风险与下一步</span><b></b></a>
+  <a href="#recap"><span>一段话复述</span><b></b></a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1>领导者特质如何塑造企业的财务轨迹</h1>
+      <p class="sub">基于 CESIM 商业模拟中分水岭事件与决策转向的研究</p>
+      <p class="lede">五支团队从同一个起点出发。某一轮的一次现金危机、一次缺货或一次超预期，让它们走上了不同的财务轨迹。这篇论文要回答：转向是怎么发生的，领导者的性格在其中起了什么作用。</p>
+      <p class="meta">KU Leuven 硕士论文研究思路 · CESIM 商业模拟 × coLAB 人格测评 · 2026 年 12 月 3 日整理，供自己理解与记忆</p>
+    </div>
+    <div class="trail" id="trail">
+      <h2>样本市场里五支队的累计股东回报</h2>
+      <p class="hint">点一支队看它的故事。菱形是集团现金触底，水滴是缺货超过需求的 5%。</p>
+      <svg viewBox="0 0 560 300" role="img" aria-label="五支团队六轮累计股东回报轨迹" id="trailSvg"></svg>
+      <div class="legend-inline">
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1l5 5-5 5-5-5z" fill="#6E4A7E"/></svg>集团现金触底</span>
+        <span><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 1C6 1 2 6 2 8a4 4 0 0 0 8 0c0-2-4-7-4-7z" fill="#2F6F9F"/></svg>缺货 ≥ 5%</span>
+      </div>
+      <div class="team-key" id="teamKey"></div>
+      <p class="story" id="story" aria-live="polite">样本是教授提供的一个市场、五支队、六轮的完整报表。所有队在第 0 轮的累计回报都是 0。</p>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- core -->
+<section id="core">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="none" stroke="#B9CBC3"/><circle cx="22" cy="22" r="13" fill="none" stroke="#B9CBC3"/><circle cx="22" cy="22" r="5" fill="#17322E"/></svg>
+    <div><h2>一句话</h2><p>整篇论文压缩成三个环节</p></div>
+  </div>
+  <div class="core">
+    <div>
+      <svg class="ico lg" viewBox="0 0 32 32" style="color:var(--ridge)"><use href="#i-watershed"/></svg>
+      <h3>分水岭事件</h3>
+      <p>相同资源、相同市场的团队，在某一轮遇到现金危机、缺货、库存积压或业绩超预期。</p>
+    </div>
+    <div>
+      <svg class="ico lg" viewBox="0 0 32 32" style="color:var(--sun)"><use href="#i-turn"/></svg>
+      <h3>决策转向</h3>
+      <p>之后的融资、投资、生产和营销变得更激进还是更保守，和事件前的自己相比转了多少。</p>
+    </div>
+    <div>
+      <svg class="ico lg" viewBox="0 0 32 32" style="color:var(--water)"><use href="#i-hexaco"/></svg>
+      <h3>领导者特质</h3>
+      <p>转向的方向和幅度能否由领导者的 HEXACO 人格解释，转对了方向的团队后来是否表现更好。</p>
+    </div>
+  </div>
+</section>
+
+<!-- why -->
+<section id="why">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M6 34c6-10 10-14 16-14s10 4 16 14" fill="none" stroke="#B9CBC3"/><path d="M10 34c4-7 8-10 12-10s8 3 12 10" fill="none" stroke="#17322E" stroke-width="1.6"/><circle cx="22" cy="12" r="4" fill="none" stroke="#17322E" stroke-width="1.6"/></svg>
+    <div><h2>为什么做这个研究</h2><p>背景：教授的要求，以及文献留下的缺口</p></div>
+  </div>
+  <div class="asks">
+    <div class="ask"><svg class="ico" viewBox="0 0 32 32"><use href="#i-colab"/></svg><div><h3>从人的技能到企业价值</h3><p>教授的总题目要求把 coLAB 的人的数据和 CESIM 的公司金融连起来，并建立一个投入产出模型。</p></div></div>
+    <div class="ask"><svg class="ico" viewBox="0 0 32 32"><use href="#i-scope"/></svg><div><h3>理论要更宽</h3><p>11 月 30 日的会上，教授认为只检验前景理论太窄，希望更关注人的行为和财务决策之间的关系。</p></div></div>
+    <div class="ask"><svg class="ico" viewBox="0 0 32 32"><use href="#i-globe"/></svg><div><h3>在现实中站得住</h3><p>框架设计好之后，要找到现实公司的研究和案例，证明这个机制不是只存在于模拟里。</p></div></div>
+  </div>
+
+  <div class="venn-wrap">
+    <div class="venn">
+      <svg viewBox="0 0 460 330" role="group" aria-label="三类文献与本研究的位置" id="venn">
+        <circle cx="170" cy="130" r="105" fill="#2F6F9F" fill-opacity=".12" stroke="#2F6F9F" data-k="a" tabindex="0" role="button" aria-label="人影响企业政策"/>
+        <circle cx="290" cy="130" r="105" fill="#C7861A" fill-opacity=".12" stroke="#C7861A" data-k="b" tabindex="0" role="button" aria-label="结果改变人"/>
+        <circle cx="230" cy="225" r="105" fill="#3E7D5A" fill-opacity=".12" stroke="#3E7D5A" data-k="c" tabindex="0" role="button" aria-label="受控环境与模拟"/>
+        <text x="118" y="104" font-family="LXGW WenKai,KaiTi,serif" font-size="17" fill="#17322E" pointer-events="none">人 → 企业</text>
+        <text x="282" y="104" font-family="LXGW WenKai,KaiTi,serif" font-size="17" fill="#17322E" pointer-events="none">结果 → 人</text>
+        <text x="190" y="290" font-family="LXGW WenKai,KaiTi,serif" font-size="17" fill="#17322E" pointer-events="none">受控环境</text>
+        <g data-k="d" tabindex="0" role="button" aria-label="本研究的位置" style="cursor:pointer">
+          <circle cx="230" cy="165" r="22" fill="#6E4A7E"/>
+          <text x="230" y="170" text-anchor="middle" font-family="LXGW WenKai,KaiTi,serif" font-size="15" fill="#fff">本研究</text>
+        </g>
+      </svg>
+    </div>
+    <div class="venn-note" id="vennNote" aria-live="polite">
+      <h3>三类研究，各缺一块</h3>
+      <p>点任意一个圆，看这类研究做到了什么、缺了什么。中间的紫点是这篇论文的位置。</p>
+    </div>
+  </div>
+</section>
+
+<!-- evolution -->
+<section id="evolution">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 30c8 0 8-14 16-14s8 10 20 6" fill="none" stroke="#17322E" stroke-width="1.6"/><circle cx="4" cy="30" r="3" fill="#17322E"/><circle cx="40" cy="22" r="3" fill="#6E4A7E"/></svg>
+    <div><h2>思路是怎么走到这里的</h2><p>每一步保留了什么、修正了什么</p></div>
+  </div>
+  <ol class="evo">
+    <li><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-coin"/></svg></div><div class="date">11 月 22 日</div><h4>第一版 pitch</h4><p>盈亏之后团队会不会更冒险：house money 与 break-even。</p></li>
+    <li><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-scope"/></svg></div><div class="date">11 月 30 日</div><h4>教授反馈</h4><p>前景理论太窄；更关注人与财务决策；要有现实证据。</p></li>
+    <li><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-chain"/></svg></div><div class="date">12 月 1 日</div><h4>链条化</h4><p>把心理换成可量化的财务状态：决策 → 结果 → 状态 → 下一轮决策。</p></li>
+    <li><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-leak"/></svg></div><div class="date">12 月 2 日</div><h4>价值漏损</h4><p>什么是好决策，机会成本多大。发现税务、流动性这些漏损接不上人的性格。</p></li>
+    <li><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-loop"/></svg></div><div class="date">12 月 3 日</div><h4>风格与能力、双向循环</h4><p>人影响决策，结果也改变人。可行性受问卷测量时点限制。</p></li>
+    <li class="now"><div class="dot"><svg class="ico" viewBox="0 0 32 32"><use href="#i-watershed"/></svg></div><div class="date">12 月 3 日 · 当前</div><h4>分水岭事件</h4><p>以业绩为主：事件 → 转向 → 与过去的自己和领导者特质对照 → 价值。</p></li>
+  </ol>
+</section>
+
+<!-- what -->
+<section id="what">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="20" cy="20" r="12" fill="none" stroke="#17322E" stroke-width="1.6"/><path d="M29 29l9 9" stroke="#17322E" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="20" r="4" fill="#6E4A7E"/></svg>
+    <div><h2>研究什么</h2><p>研究问题与四个假设</p></div>
+  </div>
+  <p class="rq">从同一起点出发的团队，在经历现金危机、缺货、库存积压或业绩超预期之后，后续决策变得更激进还是更保守？这种转向能否由领导者的人格特质解释？最终提升还是损害了企业价值？</p>
+  <div class="hyp">
+    <article><div class="tag">H1</div><div><h3>事件引发转向</h3><p>坏消息（现金危机、业绩不及预期）之后，团队平均转向保守；好消息（缺货、业绩超预期）之后，平均转向激进。</p></div></article>
+    <article><div class="tag">H2</div><div><h3>好坏不对称</h3><p>好消息与坏消息引起的转向幅度不同。比较这两者，可以区分过度自信与恐惧两套机制。</p></div></article>
+    <article><div class="tag">H3</div><div><h3>事件激活特质</h3><p>事件之后，领导者特质与团队行为的相关性比事件前更强。情绪性高的领导者在坏消息后更保守，尽责性高的修正计划而不过度反应，诚实谦逊低的在好消息后过度扩张。</p></div></article>
+    <article><div class="tag">H4</div><div><h3>转向的价值</h3><p>符合规范基准的转向（例如用长期债替换非计划贷款）对应更好的后续 ROA 和 TSR；偏离基准的转向对应更差的表现。</p></div></article>
+  </div>
+</section>
+
+<!-- legend -->
+<section id="legend">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="none" stroke="#17322E" stroke-width="1.6"/><path d="M12 16h6M12 22h10M12 28h8" stroke="#17322E" stroke-width="1.6" stroke-linecap="round"/><circle cx="30" cy="16" r="2.5" fill="#6E4A7E"/><circle cx="30" cy="22" r="2.5" fill="#2F6F9F"/><circle cx="30" cy="28" r="2.5" fill="#C7861A"/></svg>
+    <div><h2>概念图例</h2><p>每个概念一个图形。点开看它是什么、为什么重要、怎么测</p></div>
+  </div>
+  <div class="legend-groups">
+    <div id="legendGroups"></div>
+    <aside class="drawer" id="drawer" aria-live="polite"></aside>
+  </div>
+</section>
+
+<!-- theory -->
+<section id="theory">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6l14 8v16l-14 8-14-8V14z" fill="none" stroke="#17322E" stroke-width="1.6"/><path d="M22 6v32M8 14l28 16M36 14L8 30" stroke="#B9CBC3"/></svg>
+    <div><h2>理论：同一事件，不同预测</h2><p>先选一个事件，看各理论预测团队往哪边转</p></div>
+  </div>
+  <div class="explorer">
+    <div>
+      <div class="seg" id="evSeg" role="group" aria-label="选择事件"></div>
+      <table class="pred" id="predTable"></table>
+      <p class="src" style="margin-top:10px">这些预测相互竞争。数据显示哪一种占主导，就是论文的理论贡献。</p>
+    </div>
+    <div class="hex-wrap">
+      <svg viewBox="0 0 340 330" role="group" aria-label="HEXACO 六个维度" id="hexSvg"></svg>
+      <div class="hex-note" id="hexNote" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<!-- how -->
+<section id="how">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M4 32h8l6-12 6 8 6-16 10 0" fill="none" stroke="#17322E" stroke-width="1.6" stroke-linejoin="round"/><circle cx="30" cy="12" r="3" fill="#6E4A7E"/></svg>
+    <div><h2>怎么做</h2><p>五步研究路径、激进程度指数和回归方程</p></div>
+  </div>
+  <ol class="steps" id="steps"></ol>
+  <div class="step-detail" id="stepDetail" aria-live="polite"></div>
+
+  <h3 class="kai" style="font-weight:400;font-size:23px;margin:10px 0 10px">核心方程：把鼠标放在每一项上</h3>
+  <div class="eq" id="eq">
+    <span class="t" tabindex="0" data-e="aggr">Aggr<sub>i,t</sub></span> =
+    <span class="t" tabindex="0" data-e="sum">Σ<sub>k</sub></span>
+    <span class="t" tabindex="0" data-e="beta">β<sub>k</sub></span>
+    <span class="t" tabindex="0" data-e="event">Event<sub>i,t−k</sub></span> +
+    <span class="t" tabindex="0" data-e="sum">Σ<sub>k</sub></span>
+    <span class="t" tabindex="0" data-e="gamma">γ<sub>k</sub></span>
+    (<span class="t" tabindex="0" data-e="event">Event<sub>i,t−k</sub></span> ×
+    <span class="t" tabindex="0" data-e="trait">Trait<sub>i</sub></span>) +
+    <span class="t" tabindex="0" data-e="alpha">α<sub>i</sub></span> +
+    <span class="t" tabindex="0" data-e="lambda">λ<sub>m,t</sub></span> +
+    <span class="t" tabindex="0" data-e="eps">ε<sub>i,t</sub></span>
+  </div>
+  <p class="eq-note" id="eqNote" aria-live="polite"><b>读法</b>把鼠标放在任意一项上，或用 Tab 键逐项查看。</p>
+
+  <div class="aggr">
+    <div>
+      <h3 class="kai" style="font-weight:400;font-size:23px;margin:0 0 4px">激进程度指数：自己拨一下</h3>
+      <p style="font-size:14px;color:var(--muted);margin:0 0 8px">五个维度都用团队主动做的决定。往右拨表示这一维度更激进，往左表示更保守（同市场同轮内标准化后的分数）。</p>
+      <div id="dims"></div>
+    </div>
+    <div>
+      <div class="aggr-meter"><svg viewBox="0 0 400 120" id="meter" aria-hidden="true"></svg></div>
+      <p class="aggr-read" id="aggrRead" aria-live="polite"></p>
+      <p style="font-size:13.5px;color:var(--muted)">一个事件可能让团队在融资上保守、在营销上激进，所以论文里五个维度既合成，也单独报告。</p>
+    </div>
+  </div>
+</section>
+
+<!-- data -->
+<section id="data">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><ellipse cx="22" cy="10" rx="14" ry="5" fill="none" stroke="#17322E" stroke-width="1.6"/><path d="M8 10v24c0 3 6 5 14 5s14-2 14-5V10M8 22c0 3 6 5 14 5s14-2 14-5" fill="none" stroke="#17322E" stroke-width="1.6"/></svg>
+    <div><h2>数据：什么时候测了什么</h2><p>课程时间线、问卷与轮次的对应，以及样本里的事件分布</p></div>
+  </div>
+  <div class="timeline"><svg viewBox="0 0 1040 210" id="tl" role="group" aria-label="课程时间线"></svg></div>
+  <p class="tl-note" id="tlNote" aria-live="polite">点时间线上的节点查看当时发生了什么。</p>
+
+  <div class="chart-wrap">
+    <div>
+      <div class="seg" id="chartSeg" role="group" aria-label="选择事件口径"></div>
+      <svg viewBox="0 0 600 280" id="chart" role="img" aria-label="样本中各轮事件数"></svg>
+    </div>
+    <div class="prose" id="chartNote" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- evidence -->
+<section id="evidence">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="16" fill="none" stroke="#17322E" stroke-width="1.6"/><path d="M6 22h32M22 6c6 6 6 26 0 32M22 6c-6 6-6 26 0 32" fill="none" stroke="#B9CBC3"/></svg>
+    <div><h2>现实证据与关键文献</h2><p>每个机制在现实公司里都有对应</p></div>
+  </div>
+  <div class="evid">
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--water)"><use href="#i-person-firm"/></svg><div><h3>管理者的风格决定公司政策</h3><div class="ref">Bertrand &amp; Schoar (2003), QJE</div><p>管理者个人的固定效应能解释投资、融资和组织实践差异的很大一部分。这是“人影响企业”的奠基研究。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--water)"><use href="#i-survey"/></svg><div><h3>用问卷测高管，连接财务政策</h3><div class="ref">Graham, Harvey &amp; Puri (2013), JFE</div><p>CEO 的乐观和风险厌恶与公司财务政策相关。你的设计是在受控环境里延伸这一范式。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--sun)"><use href="#i-trophy"/></svg><div><h3>成功之后变得过度自信</h3><div class="ref">Billett &amp; Qian (2008), Management Science</div><p>CEO 前一笔收购越成功越可能再收购，但后续收购的市场反应为负。这是“好消息之后过度扩张”的公司层面证据。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--sun)"><use href="#i-learn"/></svg><div><h3>人会“学会”过度自信</h3><div class="ref">Gervais &amp; Odean (2001), RFS</div><p>人通过结果了解自己的能力，却高估自己对成功的贡献。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--ridge)"><use href="#i-fear"/></svg><div><h3>危机之后更怕风险</h3><div class="ref">Guiso, Sapienza &amp; Zingales (2018), JFE</div><p>2008 年危机后投资者的风险厌恶大幅上升，机制指向恐惧，而不是财富减少。对应坏消息后的保守转向。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--ridge)"><use href="#i-key"/></svg><div><h3>情境激活特质</h3><div class="ref">Tett &amp; Burnett (2003), JAP</div><p>人格特质在遇到相关情境线索时才表现出来。分水岭事件就是这样的线索，这是 H3 的理论主线。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--good)"><use href="#i-cesim"/></svg><div><h3>商业模拟中的先例</h3><div class="ref">Lant (1992), Management Science · Boone et al., 安特卫普大学</div><p>模拟企业的高管团队按业绩差距调整目标；团队构成通过信息获取影响财务业绩。</p></div></article>
+    <article><svg class="ico" viewBox="0 0 32 32" style="color:var(--good)"><use href="#i-eventstudy"/></svg><div><h3>交错事件的方法</h3><div class="ref">Callaway &amp; Sant’Anna (2021), Journal of Econometrics</div><p>事件在不同轮次发生时，用这套双重差分方法做稳健性检验。</p></div></article>
+  </div>
+</section>
+
+<!-- risks -->
+<section id="risks">
+  <div class="sec-head">
+    <svg viewBox="0 0 44 44" aria-hidden="true"><path d="M22 6l18 32H4z" fill="none" stroke="#17322E" stroke-width="1.6" stroke-linejoin="round"/><path d="M22 17v10" stroke="#6E4A7E" stroke-width="2" stroke-linecap="round"/><circle cx="22" cy="32" r="1.6" fill="#6E4A7E"/></svg>
+    <div><h2>风险与下一步</h2><p>左边是要防的坑，右边是要做的事（勾选会保存在这台设备的浏览器里）</p></div>
+  </div>
+  <div class="risk-grid">
+    <div>
+      <div class="risk"><span class="lvl h">中高</span><div><h3>数据里可能没有明确的“领导者”</h3><p>先确认 TREO 或 Team Charter 是否记录角色；没有就用团队特质的平均值和极值。</p></div></div>
+      <div class="risk"><span class="lvl m">中</span><div><h3>第 1 轮的压力可能是模拟设定</h3><p>样本里前三轮每支队都有地区现金触底。第 1 轮作为基线排除，事件用集团口径定义。</p></div></div>
+      <div class="risk"><span class="lvl m">中</span><div><h3>事件不是随机发生的</h3><p>研究问的是事件后的反应；用团队固定效应、事件前趋势检验和压力程度的连续指标加固。</p></div></div>
+      <div class="risk"><span class="lvl m">中</span><div><h3>部分反应是机械的</h3><p>非计划贷款会结转到下一轮，被迫的还款或再融资要和主动选择分开。</p></div></div>
+      <div class="risk"><span class="lvl m">中</span><div><h3>终点效应</h3><p>最后一两轮的转向可能来自比赛即将结束；加入剩余轮次变量。</p></div></div>
+      <div class="risk"><span class="lvl l">低</span><div><h3>人格问卷在比赛后才填</h3><p>人格在几周内基本稳定，可当作固定变量，在局限性中说明。</p></div></div>
+    </div>
+    <div>
+      <ul class="todo" id="todo">
+        <li><label><input type="checkbox" data-id="t1"><span>用样本数据算出五类事件和激进程度指数，画出五支队的“事件 → 转向”轨迹</span></label></li>
+        <li><label><input type="checkbox" data-id="t2"><span>问教授：数据里是否记录领导者或角色分工；HEXACO 是否每人都有；完整数据包含哪几届</span></label></li>
+        <li><label><input type="checkbox" data-id="t3"><span>查 CESIM 手册：非计划贷款利率、税务与内部借款规则</span></label></li>
+        <li><label><input type="checkbox" data-id="t4"><span>确认 Team Charter 的目标和 KPI 能否拿到，用作“原计划”</span></label></li>
+        <li><label><input type="checkbox" data-id="t5"><span>精读 Tett &amp; Burnett (2003) 和 Billett &amp; Qian (2008)</span></label></li>
+        <li><label><input type="checkbox" data-id="t6"><span>为每类事件写出“好的反应”是什么（规范基准）</span></label></li>
+        <li><label><input type="checkbox" data-id="t7"><span>照这条路径重写一页 pitch</span></label></li>
+      </ul>
+      <p class="todo-count" id="todoCount"></p>
+    </div>
+  </div>
+</section>
+
+<!-- recap -->
+<section id="recap">
+  <div class="recap">
+    <svg class="topo-r" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FFFFFF"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="12"/></g></svg>
+    <h2>一段话复述</h2>
+    <p>在 CESIM 里，所有团队拿着同样的资源进入同一个市场，这让“人”成了最主要的差异来源。前几轮里，有的团队现金被压到下限，有的遇到需求远超产能，有的业绩远超同行，这些就是分水岭。我观察每支队在事件之后的融资、投资、生产和营销决策，和它事件前的自己相比，是变得更激进还是更保守。</p>
+    <p>理论上，坏消息可能带来恐惧和收缩，也可能带来赌一把的回本冲动；好消息可能带来理性扩张，也可能带来过度自信。特质激活理论告诉我，性格差异恰恰在这些时刻显露出来，所以我用领导者的 HEXACO 人格去解释谁往哪边转、转了多少。最后，我用后续的 ROA 和股东回报判断，哪种转向是对的。现实中，Billett 和 Qian 的收购研究、Guiso 等人的危机研究，都说明这套机制不是模拟里独有的。</p>
+  </div>
+</section>
+
+</main>
+<footer>本页整理自 2026 年 11 月至 12 月的讨论；样本数字来自教授提供的一个市场、五支队、六轮报表，仅作示意。文献信息写入论文前需要阅读原文核对。</footer>
+
+<!-- ============ icon sprite ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cesim" viewBox="0 0 32 32"><path d="M4 27V15l7 4v-4l7 4v-4l7 4v8z"/><path d="M22 15V6h3v11"/><path d="M3 27h26"/><path d="M8 23h2M14 23h2M20 23h2"/></symbol>
+    <symbol id="i-colab" viewBox="0 0 32 32"><circle cx="16" cy="8" r="3.2"/><circle cx="7" cy="23" r="3.2"/><circle cx="25" cy="23" r="3.2"/><path d="M14.4 10.8L8.6 20.2M17.6 10.8l5.8 9.4M10.2 23h11.6"/></symbol>
+    <symbol id="i-start" viewBox="0 0 32 32"><circle cx="6" cy="16" r="2.6"/><path d="M9 16c6 0 8-9 19-9M9 16c6 0 9-4 19-4M9 16h19M9 16c6 0 9 4 19 4M9 16c6 0 8 9 19 9"/></symbol>
+    <symbol id="i-watershed" viewBox="0 0 32 32"><path d="M3 22l8-11 4 5 4-7 10 13"/><path d="M15 16c-3 3-6 5-9 10M19 9c3 6 5 10 9 17" stroke-dasharray="2 2.6"/></symbol>
+    <symbol id="i-cash" viewBox="0 0 32 32"><rect x="5" y="7" width="22" height="14" rx="2"/><circle cx="16" cy="14" r="3"/><path d="M16 22v6M13 25l3 3 3-3"/><path d="M3 29h26" stroke-dasharray="2 2"/></symbol>
+    <symbol id="i-stockout" viewBox="0 0 32 32"><path d="M5 5v22M27 5v22M5 11h22M5 19h22M5 27h22"/><rect x="8" y="6" width="4" height="5"/><path d="M15 14l4 4M19 14l-4 4" /></symbol>
+    <symbol id="i-inventory" viewBox="0 0 32 32"><rect x="5" y="18" width="10" height="9"/><rect x="17" y="18" width="10" height="9"/><rect x="11" y="8" width="10" height="10"/><path d="M10 18v4M22 18v4M16 8v4"/></symbol>
+    <symbol id="i-beat" viewBox="0 0 32 32"><path d="M3 18h26" stroke-dasharray="2.5 2.5"/><path d="M4 26l7-6 5 3 11-15"/><path d="M22 8h5v5"/></symbol>
+    <symbol id="i-miss" viewBox="0 0 32 32"><path d="M3 14h26" stroke-dasharray="2.5 2.5"/><path d="M4 8l7 6 5-3 11 15"/><path d="M22 26h5v-5"/></symbol>
+    <symbol id="i-aggr" viewBox="0 0 32 32"><path d="M6 26L24 8"/><path d="M14 8h10v10"/><path d="M4 18l5-5M10 28l5-5" /></symbol>
+    <symbol id="i-cons" viewBox="0 0 32 32"><path d="M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8z"/><path d="M16 10v12M11 16h10"/></symbol>
+    <symbol id="i-baseline" viewBox="0 0 32 32"><path d="M3 16h26"/><path d="M3 12h26M3 20h26" stroke-dasharray="1.5 2.5"/><circle cx="9" cy="14" r="1.4"/><circle cx="15" cy="17" r="1.4"/><circle cx="21" cy="15" r="1.4"/></symbol>
+    <symbol id="i-turn" viewBox="0 0 32 32"><path d="M4 26h8c6 0 8-4 8-10V6"/><path d="M15 11l5-5 5 5"/><path d="M4 26h0" /></symbol>
+    <symbol id="i-hexaco" viewBox="0 0 32 32"><path d="M16 3l11.3 6.5v13L16 29 4.7 22.5v-13z"/><path d="M16 3v26M4.7 9.5l22.6 13M27.3 9.5L4.7 22.5"/></symbol>
+    <symbol id="i-leader" viewBox="0 0 32 32"><circle cx="13" cy="9" r="4"/><path d="M5 28c0-6 3.5-10 8-10s8 4 8 10"/><path d="M24 26V6l5 3-5 3"/></symbol>
+    <symbol id="i-key" viewBox="0 0 32 32"><circle cx="10" cy="20" r="5"/><path d="M14 17l12-12M22 9l3 3M19 12l3 3"/><path d="M24 20l2 3 3 1-3 1-2 3-1-3-3-1 3-1z"/></symbol>
+    <symbol id="i-ref" viewBox="0 0 32 32"><circle cx="16" cy="16" r="11"/><circle cx="16" cy="16" r="6"/><circle cx="16" cy="16" r="1.5"/><path d="M16 2v5M16 25v5M2 16h5M25 16h5"/></symbol>
+    <symbol id="i-luck" viewBox="0 0 32 32"><rect x="3" y="9" width="12" height="12" rx="2.5"/><circle cx="7" cy="13" r=".9"/><circle cx="11" cy="17" r=".9"/><circle cx="24" cy="15" r="6"/><path d="M24 11l2 4-2 4-2-4z"/><path d="M17 15h1" /></symbol>
+    <symbol id="i-eventstudy" viewBox="0 0 32 32"><path d="M3 26h26"/><path d="M6 26v-4M10 26v-5M14 26v-4M20 26v-12M24 26v-10M28 26v-11"/><path d="M17 26V5"/><path d="M17 5h7l-2 3 2 3h-7"/></symbol>
+    <symbol id="i-nearmiss" viewBox="0 0 32 32"><path d="M3 16h26" stroke-dasharray="3 2"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="20" r="2.6"/><path d="M12 6v3M20 23v3"/></symbol>
+    <symbol id="i-fe" viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2"/><path d="M4 12h24M4 20h24M12 4v24M20 4v24"/><path d="M4 12h24v8H4z" fill="currentColor" fill-opacity=".18" stroke="none"/></symbol>
+    <symbol id="i-value" viewBox="0 0 32 32"><path d="M4 28h24"/><rect x="6" y="20" width="4" height="8"/><rect x="13" y="15" width="4" height="13"/><rect x="20" y="9" width="4" height="19"/><path d="M6 14l8-6 5 3 8-7"/></symbol>
+    <symbol id="i-norm" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M10 16.5l4 4 8-9"/></symbol>
+    <symbol id="i-360" viewBox="0 0 32 32"><path d="M26 12a11 11 0 1 0 1 7"/><path d="M27 6v6h-6"/><circle cx="16" cy="16" r="3"/></symbol>
+    <symbol id="i-charter" viewBox="0 0 32 32"><path d="M8 3h12l5 5v21H8z"/><path d="M20 3v5h5"/><path d="M12 14h9M12 19h9M12 24h5"/></symbol>
+    <symbol id="i-scope" viewBox="0 0 32 32"><path d="M4 16c4-7 8-10 12-10s8 3 12 10c-4 7-8 10-12 10S8 23 4 16z"/><circle cx="16" cy="16" r="4"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path d="M4 16h24M16 4c5 5 5 19 0 24M16 4c-5 5-5 19 0 24"/></symbol>
+    <symbol id="i-coin" viewBox="0 0 32 32"><ellipse cx="16" cy="10" rx="10" ry="4"/><path d="M6 10v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6M6 16v6c0 2.2 4.5 4 10 4s10-1.8 10-4v-6"/></symbol>
+    <symbol id="i-chain" viewBox="0 0 32 32"><rect x="3" y="12" width="12" height="8" rx="4"/><rect x="17" y="12" width="12" height="8" rx="4"/><path d="M12 16h8"/></symbol>
+    <symbol id="i-leak" viewBox="0 0 32 32"><path d="M5 6h22v6c0 4-4 7-11 7S5 16 5 12z"/><path d="M16 21c0 0-3 4-3 6a3 3 0 0 0 6 0c0-2-3-6-3-6z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 32 32"><path d="M8 11a9 9 0 0 1 16 0"/><path d="M24 21a9 9 0 0 1-16 0"/><path d="M24 6v5h-5M8 26v-5h5"/></symbol>
+    <symbol id="i-person-firm" viewBox="0 0 32 32"><circle cx="9" cy="9" r="3.5"/><path d="M3 22c0-4 2.7-7 6-7s6 3 6 7"/><path d="M15 15h4"/><path d="M19 28V14l5 3v-3l5 3v11z"/></symbol>
+    <symbol id="i-survey" viewBox="0 0 32 32"><rect x="6" y="4" width="20" height="24" rx="2"/><path d="M11 10h10M11 16h10M11 22h6"/><circle cx="23" cy="22" r="1.2"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 32 32"><path d="M10 5h12v7a6 6 0 0 1-12 0z"/><path d="M10 7H6c0 4 2 6 4 6M22 7h4c0 4-2 6-4 6"/><path d="M16 18v5M11 27h10M13 23h6"/></symbol>
+    <symbol id="i-learn" viewBox="0 0 32 32"><path d="M3 12l13-6 13 6-13 6z"/><path d="M8 14v6c2 2 5 3 8 3s6-1 8-3v-6"/><path d="M29 12v8"/></symbol>
+    <symbol id="i-fear" viewBox="0 0 32 32"><path d="M4 24l6-8 5 5 6-10 7 13"/><path d="M4 28h24"/><path d="M21 4v4M24 6l-3 2M18 6l3 2"/></symbol>
+  </defs>
+</svg>
+
+<script>
+(function(){
+"use strict";
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;};
+const icon=(id,cls="ico")=>`<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-${id}"/></svg>`;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+
+/* ---------- hero trajectories ---------- */
+const TEAMS=[
+ {name:"McKernon Motors",c:"#3E7D5A",d:[[1,29.3,8248239,0],[2,26.8,3014362,.11],[3,19.3,765527,0],[4,22.0,10904630,0],[5,20.1,11447235,0],[6,19.3,10273029,0]],
+  story:"第 1 轮就领先，累计回报 +29%。第 2 轮缺货 11%，需求超过了产能。之后连续盈利、还清长期借款，最后一轮大额回购。六轮里从未触及集团现金下限。"},
+ {name:"Greis NV",c:"#C7861A",d:[[1,-29.4,6164178,.411],[2,-10.0,6000,0],[3,3.8,1285142,0],[4,11.7,5196391,.082],[5,15.5,12244575,0],[6,13.7,13576292,.073]],
+  story:"第 1 轮缺货高达 41%，需求远超产能；第 2 轮集团现金触底。之后稳步回升，第 6 轮累计回报 +14%。一个典型的“好消息加坏消息”组合。"},
+ {name:"Roodt NV",c:"#2F6F9F",d:[[1,-7.8,6000,0],[2,-12.0,3706909,0],[3,-14.2,4935500,.037],[4,-2.2,2917922,.128],[5,5.6,13311072,.017],[6,9.8,17130544,.037]],
+  story:"第 1 轮集团现金触底，前三轮回报持续为负。第 4 轮缺货 13% 之后转正，最后累计回报 +10%，现金储备也越来越厚。"},
+ {name:"Orangeina inc.",c:"#8A6FA0",d:[[1,-40.5,3736401,.05],[2,-14.5,525723,0],[3,-5.6,4021146,.03],[4,-5.6,6000,.029],[5,3.2,3399260,.009],[6,5.7,3461009,.052]],
+  story:"第 1 轮回报 −41%，之后逐轮修复到 +6%。第 4 轮集团现金触底；多次调整工厂布局，关美国厂、扩中国厂。"},
+ {name:"VZW Sigma Cars",c:"#6E4A7E",d:[[1,-57.6,1696846,0],[2,-54.2,6000,.055],[3,-26.3,1819046,.088],[4,-17.3,1532096,.16],[5,-12.0,3678687,.033],[6,-7.5,6000,0]],
+  story:"第 1 轮回报 −58%，从第 2 轮起权益为负，两次集团现金触底（第 2、6 轮），却始终没有发行新股。观察“赌一把翻身”与“受威胁而僵化”的典型样本。"}
+];
+(function(){
+  const svg=document.getElementById("trailSvg"), wrap=document.getElementById("trail"), key=document.getElementById("teamKey"), story=document.getElementById("story");
+  const L=44,R=540,T=16,B=268, x=r=>L+(R-L)*r/6, y=v=>T+(B-T)*(35-v)/(35+62);
+  [-60,-40,-20,0,20].forEach(v=>{el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:v===0?"#5A716B":"#B9CBC3","stroke-width":v===0?1:.7,"stroke-dasharray":v===0?"":"3 4"},svg);const t=el("text",{x:L-8,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"#5A716B"},svg);t.textContent=(v>0?"+":"")+v+"%";});
+  for(let r=0;r<=6;r++){const t=el("text",{x:x(r),y:290,"text-anchor":"middle","font-size":11,fill:"#5A716B"},svg);t.textContent=r===0?"起点":"第"+r+"轮";}
+  el("circle",{cx:x(0),cy:y(0),r:5,fill:"#17322E"},svg);
+  const lines=el("g",{},svg), marks=el("g",{class:"marks"},svg);
+  TEAMS.forEach((tm,i)=>{
+    const pts=[[0,0],...tm.d.map(p=>[p[0],p[1]])];
+    let d=`M${x(0)} ${y(0)}`;
+    for(let k=1;k<pts.length;k++){const [r0,v0]=pts[k-1],[r1,v1]=pts[k];const mx=(x(r0)+x(r1))/2;d+=` C${mx} ${y(v0)} ${mx} ${y(v1)} ${x(r1)} ${y(v1)}`;}
+    const p=el("path",{d,class:"team-line",stroke:tm.c,"data-i":i},lines);
+    p.addEventListener("click",()=>select(i));
+    const g=el("g",{"data-i":i},marks);
+    tm.d.forEach(([r,v,cash,so])=>{
+      const cx=x(r),cy=y(v);
+      if(cash===6000) el("path",{d:`M${cx} ${cy-8}l7 7-7 7-7-7z`,fill:"#6E4A7E",stroke:"#FFFFFF","stroke-width":1.5},g);
+      if(so>=.05) el("path",{d:`M${cx+9} ${cy-12}c0 0-4.5 5-4.5 7.5a4.5 4.5 0 0 0 9 0c0-2.5-4.5-7.5-4.5-7.5z`,fill:"#2F6F9F",stroke:"#FFFFFF","stroke-width":1.2},g);
+    });
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="background:${tm.c}"></i>${tm.name}`;b.addEventListener("click",()=>select(i));key.appendChild(b);
+  });
+  let cur=-1;
+  function select(i){
+    cur=(cur===i)?-1:i;
+    wrap.classList.toggle("focus",cur>=0);
+    lines.querySelectorAll("path").forEach(p=>p.classList.toggle("on",+p.dataset.i===cur));
+    marks.querySelectorAll("g").forEach(g=>g.classList.toggle("on",+g.dataset.i===cur));
+    key.querySelectorAll("button").forEach((b,k)=>b.setAttribute("aria-pressed",String(k===cur)));
+    story.textContent=cur>=0?TEAMS[cur].story:"样本是教授提供的一个市场、五支队、六轮的完整报表。所有队在第 0 轮的累计回报都是 0。";
+  }
+})();
+
+/* ---------- venn ---------- */
+(function(){
+  const N={
+    a:{h:"人 → 企业（公司金融）",has:"有企业、有财务政策：管理者的风格和特质解释投资、融资差异（Bertrand & Schoar；Graham, Harvey & Puri）。",miss:"缺：管理者特质只能间接推断，也很少看结果如何反过来改变决策。"},
+    b:{h:"结果 → 人（行为金融）",has:"有结果、有风险态度变化：经历低回报的人更不愿冒险（Malmendier & Nagel），危机后风险厌恶上升（Guiso 等）。",miss:"缺：研究对象多是个人投资者，没有企业的投资融资决策。"},
+    c:{h:"受控环境（实验与商业模拟）",has:"有团队、有起点相同的比较：模拟企业按业绩差距调整目标（Lant），团队构成影响业绩（Boone 等）。",miss:"缺：一般没有完整财务报表，也很少有标准化的人格测量。"},
+    d:{h:"本研究的位置",has:"CESIM 给出起点相同、每轮完整的财务报表；coLAB 给出每个人的 HEXACO 人格。三者第一次放在同一个数据里。",miss:"要守住的边界：样本是学生团队，结论定位为受控环境中的机制检验。"}
+  };
+  const note=document.getElementById("vennNote"), svg=document.getElementById("venn");
+  function show(k){const n=N[k];note.innerHTML=`<h3>${n.h}</h3><p>${n.has}</p><p class="miss">${n.miss}</p>`;
+    svg.querySelectorAll("circle[data-k]").forEach(c=>c.setAttribute("fill-opacity",c.dataset.k===k?".32":".12"));}
+  svg.querySelectorAll("[data-k]").forEach(n=>{n.addEventListener("click",()=>show(n.dataset.k));n.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();show(n.dataset.k);}});});
+})();
+
+/* ---------- legend ---------- */
+const CONCEPTS=[
+ {g:"背景与数据",items:[
+  {id:"cesim",t:"CESIM 商业模拟",what:"学生团队各自经营一家虚拟企业，在同一个市场里竞争六轮，每轮都产生完整的利润表、资产负债表和现金流量表。",why:"所有团队起点相同，人成了最主要的差异来源，比真实公司数据干净。",how:"每轮结果表（results-r01 至 r06），按团队对齐。"},
+  {id:"colab",t:"coLAB 测评",what:"课程里对每个学生做的测评，包括 HEXACO 人格、Staircase 风险与时间偏好、Soft Skill 360、团队角色（TREO）等。",why:"它提供了“人”的一端，是连接人和财务表现的桥。",how:"按学生 ID 匹配到团队；先确认覆盖率和是否记录领导者。"},
+  {id:"start",t:"同一起点",what:"所有团队从相同的财务状况、相同的市场条件开始。",why:"差异只能来自后来的决策和事件，便于识别分水岭。",how:"练习轮和第 1 轮作为行为基线。"},
+  {id:"charter",t:"Team Charter 原计划",what:"团队在第 1 轮前写下的战略、目标和 KPI，4 月底还做过一次调整。",why:"有了原计划，才能判断事件之后是“继续执行”还是“转向”。",how:"向教授确认能否获取文本。"}]},
+ {g:"分水岭事件",items:[
+  {id:"watershed",t:"分水岭事件",what:"让起点相同的团队开始分道扬镳的那一轮事件。",why:"论文的“处理变量”，决策转向的起点。",how:"事先定义、从报表客观识别，分好消息和坏消息。"},
+  {id:"cash",t:"现金危机",what:"集团现金被压到下限（三个子公司各 2,000 千美元，合计 6,000），系统自动发放非计划短期贷款。",why:"最干净的坏消息，代价明确：非计划贷款更贵。",how:"用集团口径；地区口径在前三轮每队都触发，过于普遍。也可用非计划短债占期初资产的比例衡量压力程度。"},
+  {id:"stockout",t:"缺货",what:"需求超过可供销售的数量，Unsatisfied demand 为正。",why:"既是好消息（需求旺）也是损失（错失销量），能检验“机会驱动扩张”。",how:"未满足需求超过总需求的 5%。样本 30 个团队-轮次里约 10 次。"},
+  {id:"inventory",t:"库存积压",what:"期末库存相对销量明显偏高。",why:"生产或营销判断失误的信号，属于坏消息。",how:"库存 / 销量超过门槛（待定）。"},
+  {id:"beat",t:"业绩超预期",what:"ROA 大幅高于同市场中位数或团队自定的 KPI。",why:"好消息，检验过度自信与 house money。",how:"相对参照点的正向差距。"},
+  {id:"miss",t:"业绩不及预期",what:"ROA 大幅低于参照点。",why:"坏消息，检验恐惧、威胁僵化和回本冲动。",how:"相对参照点的负向差距。"}]},
+ {g:"决策与转向",items:[
+  {id:"aggr",t:"激进",what:"主动加借款、建厂扩产、产量高于上轮销量、大幅加推广或降价、现金接近下限。",why:"转向的一个方向。",how:"激进程度指数的高分端。"},
+  {id:"cons",t:"保守",what:"还债、发股、留现金、关厂或改用代工、削减推广。",why:"转向的另一个方向。",how:"激进程度指数的低分端。"},
+  {id:"baseline",t:"行为基线",what:"一支队在事件发生前各轮的平均行为水平。",why:"“和过去的自己比”就是和它比。",how:"事件前各轮激进程度指数的平均。"},
+  {id:"turn",t:"转向",what:"事件之后相对行为基线的变化，方向和幅度。",why:"论文的核心因变量。",how:"事件后指数 − 基线；五个维度也分别报告。"},
+  {id:"norm",t:"规范基准",what:"每类事件之后什么样的反应是“对的”，例如现金危机后用长期债替换非计划贷款、把现金调到缺钱的地区。",why:"没有基准，就无法判断转向是学习还是偏差。",how:"为每类事件事先写下好反应的定义。"}]},
+ {g:"人",items:[
+  {id:"hexaco",t:"HEXACO 人格",what:"六个维度：诚实谦逊、情绪性、外向性、宜人性、尽责性、开放性。",why:"解释“谁往哪边转、转多少”。",how:"coLAB 问卷；事先只选三个有理论方向的维度。"},
+  {id:"leader",t:"领导者",what:"团队里对相关决策负责的人，或角色记录里的协调者。",why:"检验“领导者在关键时刻定调”。",how:"若无角色记录，改用团队特质的平均值和极值。"},
+  {id:"key",t:"特质激活",what:"人格特质只在遇到相关情境线索时才表现出来（Tett & Burnett, 2003）。",why:"H3 的理论主线：事件之后，特质与行为的相关性应该更强。",how:"比较事件前后特质与行为的相关系数。"}]},
+ {g:"方法",items:[
+  {id:"ref",t:"参照点",what:"判断好坏的标准：同市场对手中位数、上一轮的自己、团队自定的 KPI。",why:"同样的利润，相对不同参照点可能是好消息也可能是坏消息。",how:"三个参照点分别计算，用 ROA 避免负权益时 ROE 失真。"},
+  {id:"luck",t:"运气与决策",what:"结果中团队“碰上的”部分和“自己做出来的”部分。",why:"若对运气带来的结果也同样转向，就更像偏差而不是学习。",how:"同市场所有团队共同经历的需求与价格变动近似运气。"},
+  {id:"eventstudy",t:"事件研究",what:"比较同一支队事件前后的行为，以同市场同轮没有事件的团队作对照。",why:"让“事件导致转向”的结论更可信。",how:"带团队和市场×轮次固定效应的回归；交错事件用 Callaway & Sant’Anna 方法做稳健性检验。"},
+  {id:"nearmiss",t:"一线之差",what:"刚好跌破现金下限的团队与刚好没跌破的团队。",why:"两者状况几乎一样，差别只在是否“经历了危机”。",how:"补款后的期末余额看不出缺口大小，可用当轮新增非计划贷款金额近似缺口。"},
+  {id:"fe",t:"固定效应",what:"团队固定效应吸收不随时间变化的团队差异；市场×轮次固定效应吸收同一市场同一轮的共同冲击。",why:"只用团队内部、同市场内部的变化来识别。",how:"标准误按市场聚类。"}]},
+ {g:"结果",items:[
+  {id:"value",t:"价值后果",what:"转向之后的 ROA、股价和累计股东回报。",why:"回答哪种转向是对的，哪种领导者“转对了方向”。",how:"按产能投产时间预先设定业绩窗口；末轮投资缺少观察期，单独标注。"}]}
+];
+(function(){
+  const box=document.getElementById("legendGroups"), drawer=document.getElementById("drawer");
+  const flat={};
+  CONCEPTS.forEach(gr=>{
+    const g=document.createElement("div");g.className="lg-group";
+    g.innerHTML=`<h3>${gr.g}</h3><div class="lg-items"></div>`;
+    const wrap=g.querySelector(".lg-items");
+    gr.items.forEach(it=>{flat[it.id]=it;const b=document.createElement("button");b.type="button";b.dataset.id=it.id;b.setAttribute("aria-pressed","false");b.innerHTML=icon(it.id)+`<span>${it.t}</span>`;b.addEventListener("click",()=>show(it.id));wrap.appendChild(b);});
+    box.appendChild(g);
+  });
+  function show(id){
+    const it=flat[id];
+    drawer.innerHTML=`${icon(id)}<h3>${it.t}</h3><dl><dt>是什么</dt><dd>${it.what}</dd><dt>为什么重要</dt><dd>${it.why}</dd><dt>怎么测</dt><dd>${it.how}</dd></dl>`;
+    box.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.id===id)));
+  }
+  show("watershed");
+})();
+
+/* ---------- theory explorer ---------- */
+const EVENTS=[{k:"cash",t:"现金危机",i:"cash"},{k:"miss",t:"业绩不及预期",i:"miss"},{k:"stock",t:"缺货",i:"stockout"},{k:"beat",t:"业绩超预期",i:"beat"}];
+const THEORIES=[
+ {n:"理性基准",s:"Pecking order、预防性储蓄",p:{cash:[-1,"补流动性、多留现金，用长期债替换非计划贷款"],miss:[-.4,"内部资金减少，外部融资更贵，投资下降"],stock:[.6,"需求被证实，扩产或代工是合理的"],beat:[.2,"内部资金充裕，先还债再投资"]}},
+ {n:"威胁僵化",s:"Staw 等 (1981)",p:{cash:[-.9,"受到威胁时收缩、集权、回到熟悉做法"],miss:[-.8,"收缩投资和推广"],stock:[0,"无明确预测"],beat:[0,"无明确预测"]}},
+ {n:"风险转移",s:"Jensen & Meckling (1976)",p:{cash:[.6,"接近资不抵债时，赌一把对股东更划算"],miss:[.5,"权益越薄，冒险动机越强"],stock:[0,"无明确预测"],beat:[-.2,"权益变厚，冒险动机减弱"]}},
+ {n:"前景理论",s:"Break-even 与 house money",p:{cash:[.5,"处在损失区，冒险回本"],miss:[.7,"低于参照点时偏好风险"],stock:[.3,"赚了“赌场的钱”"],beat:[.6,"house money 效应"]}},
+ {n:"过度自信",s:"Gervais & Odean (2001)；Billett & Qian (2008)",p:{cash:[-.1,"失败多被归于运气，调整有限"],miss:[-.1,"同上"],stock:[.8,"把需求旺盛归功于自己，过度扩产"],beat:[.9,"成功后过度扩张"]}},
+ {n:"恐惧",s:"Guiso, Sapienza & Zingales (2018)",p:{cash:[-1,"风险厌恶上升，全面收缩"],miss:[-.8,"风险厌恶上升"],stock:[0,"无明确预测"],beat:[0,"无明确预测"]}}
+];
+(function(){
+  const seg=document.getElementById("evSeg"), tb=document.getElementById("predTable");
+  EVENTS.forEach((e,i)=>{const b=document.createElement("button");b.type="button";b.dataset.k=e.k;b.setAttribute("aria-pressed","false");b.innerHTML=icon(e.i)+e.t;b.addEventListener("click",()=>show(e.k));seg.appendChild(b);});
+  THEORIES.forEach((th,i)=>{const tr=document.createElement("tr");tr.innerHTML=`<td><div class="name">${th.n}</div><div class="src">${th.s}</div></td><td><div class="gauge"><i></i></div><div class="why"></div></td>`;tb.appendChild(tr);});
+  const sc=document.createElement("tr");sc.innerHTML=`<td></td><td><div class="gauge-scale"><span>更保守</span><span>不变</span><span>更激进</span></div></td>`;tb.appendChild(sc);
+  function show(k){
+    seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+    [...tb.rows].slice(0,THEORIES.length).forEach((tr,i)=>{const [v,w]=THEORIES[i].p[k];const dot=tr.querySelector("i");dot.style.left=(50+v*44)+"%";dot.style.background=v>0.05?"var(--sun)":v<-0.05?"var(--water)":"var(--muted)";tr.querySelector(".why").textContent=w;});
+  }
+  show("cash");
+})();
+
+/* ---------- HEXACO hexagon ---------- */
+const FACETS=[
+ {k:"H",n:"诚实谦逊",en:"Honesty-Humility",pre:true,ev:["业绩超预期","缺货"],p:"得分低的领导者在好消息之后更可能过度扩张，把成功归功于自己。",th:"自我归因与过度自信"},
+ {k:"E",n:"情绪性",en:"Emotionality",pre:true,ev:["现金危机","业绩不及预期"],p:"得分高的领导者在坏消息之后更大幅度地转向保守。",th:"恐惧推高风险厌恶"},
+ {k:"X",n:"外向性",en:"eXtraversion",pre:false,ev:["缺货","业绩超预期"],p:"探索性：好消息之后更倾向加大营销和市场扩张。",th:"社交大胆与奖励敏感"},
+ {k:"A",n:"宜人性",en:"Agreeableness",pre:false,ev:["业绩不及预期"],p:"探索性：坏消息之后团队更倾向妥协和维持原计划，转向幅度较小。",th:"冲突回避"},
+ {k:"C",n:"尽责性",en:"Conscientiousness",pre:true,ev:["现金危机","库存积压"],p:"得分高的领导者修正计划、不再重复同类事件，而不是过度反应。",th:"谨慎、计划与执行"},
+ {k:"O",n:"开放性",en:"Openness",pre:false,ev:["业绩不及预期"],p:"探索性：坏消息之后更可能做大幅战略调整。",th:"对新方案的接受度"}
+];
+(function(){
+  const svg=document.getElementById("hexSvg"), note=document.getElementById("hexNote");
+  const cx=170,cy=160,R=120;
+  const pt=(i,r)=>{const a=-Math.PI/2+i*Math.PI/3;return [cx+r*Math.cos(a),cy+r*Math.sin(a)];};
+  [40,80,120].forEach(r=>{el("polygon",{points:[0,1,2,3,4,5].map(i=>pt(i,r).join(",")).join(" "),fill:"none",stroke:"#B9CBC3"},svg);});
+  const segs=[];
+  FACETS.forEach((f,i)=>{
+    const [x1,y1]=pt(i-.5,R),[x2,y2]=pt(i+.5,R);
+    const p=el("path",{d:`M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z`,class:"facet",fill:f.pre?"rgba(110,74,126,.14)":"rgba(90,113,107,.07)",stroke:"#FFFFFF","stroke-width":2,tabindex:0,role:"button","aria-label":f.n},svg);
+    segs.push(p);
+    const [lx,ly]=pt(i,R+24);
+    const t=el("text",{x:lx,y:ly+5,"text-anchor":"middle","font-size":15,"font-family":"LXGW WenKai,KaiTi,serif",fill:"#17322E","pointer-events":"none"},svg);t.textContent=f.k+" "+f.n;
+    const [ix,iy]=pt(i,R*.62);
+    const big=el("text",{x:ix,y:iy+8,"text-anchor":"middle","font-size":24,"font-family":"Cambria,Georgia,serif",fill:f.pre?"#6E4A7E":"#5A716B","pointer-events":"none"},svg);big.textContent=f.k;
+    const go=()=>show(i);p.addEventListener("click",go);p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+  });
+  el("circle",{cx,cy,r:4,fill:"#17322E"},svg);
+  function show(i){
+    const f=FACETS[i];
+    segs.forEach((p,k)=>p.setAttribute("fill",k===i?(f.pre?"rgba(110,74,126,.45)":"rgba(90,113,107,.3)"):(FACETS[k].pre?"rgba(110,74,126,.14)":"rgba(90,113,107,.07)")));
+    note.innerHTML=`<h3>${f.n} <span style="font-size:14px;color:var(--muted);font-family:var(--sans)">${f.en}</span></h3>
+      <span class="pill" style="color:${f.pre?"var(--ridge)":"var(--muted)"}">${f.pre?"事先设定的核心假设":"探索性分析"}</span>
+      <p><b>被什么事件激活：</b>${f.ev.join("、")}</p><p>${f.p}</p><p style="color:var(--muted);font-size:13.5px">机制：${f.th}</p>`;
+  }
+  show(1);
+})();
+
+/* ---------- steps ---------- */
+const STEPS=[
+ {t:"同一起点",i:"start",h:"确认大家的起点一样",b:["练习轮和第 1 轮的财务状况几乎相同","第 1 轮的压力可能来自模拟设定，作为基线而不是事件","计算每支队的行为基线"],v:"start"},
+ {t:"分水岭事件",i:"watershed",h:"找出让团队分叉的事件",b:["现金危机（集团口径）、缺货、库存积压、业绩超预期或不及预期","事先写好定义和门槛，客观从报表识别","区分好消息和坏消息，用于检验不对称"],v:"event"},
+ {t:"决策转向",i:"turn",h:"测量事件后往哪边转、转多少",b:["五个维度合成激进程度指数，只用主动决策","事件后指数减去事件前基线","和 Team Charter 的原计划对比，判断是执行还是转向"],v:"turn"},
+ {t:"与人对照",i:"hexaco",h:"用领导者特质解释转向",b:["事件 × 特质的交互项","检验事件后特质与行为的相关性是否变强","领导者特质与团队平均特质比较"],v:"trait"},
+ {t:"价值后果",i:"value",h:"判断哪种转向是对的",b:["后续 ROA、股价、累计 TSR","和规范基准比较：转对方向的团队是否表现更好","现实对照：Billett & Qian、Guiso 等"],v:"value"}
+];
+(function(){
+  const ol=document.getElementById("steps"), det=document.getElementById("stepDetail");
+  STEPS.forEach((s,i)=>{const li=document.createElement("li");li.innerHTML=`<button type="button"><span class="n">第 ${i+1} 步</span><h3>${icon(s.i)}${s.t}</h3></button>`;li.querySelector("button").addEventListener("click",()=>show(i));ol.appendChild(li);});
+  function vis(k){
+    const w=360,h=170;let s=`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true">`;
+    const ax=`<line x1="20" y1="140" x2="340" y2="140" stroke="#B9CBC3"/>`;
+    if(k==="start"){s+=ax;for(let j=0;j<5;j++){s+=`<path d="M30 90 C120 90 160 ${50+j*20} 330 ${30+j*25}" fill="none" stroke="${TEAMS[j].c}" stroke-width="2" opacity=".85"/>`;}s+=`<circle cx="30" cy="90" r="6" fill="#17322E"/><text x="30" y="160" font-size="12" fill="#5A716B" text-anchor="middle">同一起点</text>`;}
+    if(k==="event"){s+=ax+`<path d="M20 140 L120 70 L160 100 L200 50 L340 140" fill="rgba(110,74,126,.1)" stroke="#6E4A7E" stroke-width="1.6"/><path d="M200 50 C170 80 120 110 60 135" fill="none" stroke="#2F6F9F" stroke-width="2" stroke-dasharray="4 4"/><path d="M200 50 C240 90 280 110 320 135" fill="none" stroke="#C7861A" stroke-width="2" stroke-dasharray="4 4"/><text x="200" y="38" font-size="12" text-anchor="middle" fill="#6E4A7E">分水岭</text><text x="70" y="160" font-size="12" fill="#2F6F9F">保守的一侧</text><text x="260" y="160" font-size="12" fill="#C7861A">激进的一侧</text>`;}
+    if(k==="turn"){s+=`<line x1="20" y1="90" x2="340" y2="90" stroke="#5A716B" stroke-dasharray="4 4"/><text x="24" y="82" font-size="12" fill="#5A716B">事件前基线</text><line x1="170" y1="20" x2="170" y2="150" stroke="#6E4A7E"/><text x="174" y="32" font-size="12" fill="#6E4A7E">事件</text>`;const ys=[92,88,91,89,60,52,48];ys.forEach((yy,j)=>{s+=`<circle cx="${40+j*45}" cy="${yy}" r="5" fill="${j<4?"#5A716B":"#C7861A"}"/>`;});s+=`<path d="M300 88 V50" stroke="#C7861A" stroke-width="2" marker-end="url(#ar)"/><defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#C7861A"/></marker></defs><text x="306" y="74" font-size="12" fill="#C7861A">转向</text>`;}
+    if(k==="trait"){s+=`<text x="20" y="22" font-size="12" fill="#5A716B">特质（横轴）与行为（纵轴）的关系</text>`;const pre=[[60,100],[90,70],[120,110],[150,80],[80,120],[140,95]],post=[[210,130],[240,110],[270,90],[300,70],[230,120],[320,50]];pre.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#B9CBC3"/>`);post.forEach(p=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.5" fill="#6E4A7E"/>`);s+=`<line x1="50" y1="98" x2="160" y2="92" stroke="#5A716B" stroke-dasharray="3 3"/><line x1="200" y1="138" x2="330" y2="45" stroke="#6E4A7E" stroke-width="1.6"/><text x="70" y="158" font-size="12" fill="#5A716B">事件前：几乎无关</text><text x="220" y="158" font-size="12" fill="#6E4A7E">事件后：特质被激活</text>`;}
+    if(k==="value"){s+=ax+`<path d="M30 110 C120 105 200 70 330 40" fill="none" stroke="#3E7D5A" stroke-width="2.2"/><path d="M30 110 C120 112 200 125 330 132" fill="none" stroke="#6E4A7E" stroke-width="2.2"/><text x="250" y="40" font-size="12" fill="#3E7D5A">符合规范基准的转向</text><text x="230" y="126" font-size="12" fill="#6E4A7E">偏差驱动的转向</text><text x="20" y="160" font-size="12" fill="#5A716B">事件后的轮次 →</text>`;}
+    return s+"</svg>";
+  }
+  function show(i){
+    ol.querySelectorAll("li").forEach((li,k)=>li.classList.toggle("on",k===i));
+    const s=STEPS[i];
+    det.innerHTML=`<div><h4>${s.h}</h4><ul>${s.b.map(x=>`<li>${x}</li>`).join("")}</ul></div><div>${vis(s.v)}</div>`;
+  }
+  show(0);
+})();
+
+/* ---------- equation ---------- */
+(function(){
+  const E={aggr:["激进程度指数","团队 i 在第 t 轮的五维度合成分数，越高越激进。"],
+    sum:["对事件后各轮求和","k 表示事件发生在 k 轮之前，可以看到转向随时间如何演变。"],
+    beta:["平均转向","事件发生 k 轮之后，团队平均变得更激进（正）还是更保守（负）。对应 H1、H2。"],
+    event:["分水岭事件","若团队 i 在第 t−k 轮经历了事件则为 1，或用压力程度的连续值。"],
+    gamma:["特质的调节作用","领导者特质每高一个单位，转向幅度变化多少。对应 H3。"],
+    trait:["领导者特质","例如领导者的 HEXACO 情绪性分数，不随时间变化。"],
+    alpha:["团队固定效应","吸收团队之间不随时间变化的差异，只比较团队自己的前后变化。"],
+    lambda:["市场 × 轮次固定效应","剔除同一市场同一轮所有团队共同受到的冲击，比如整体需求下滑。"],
+    eps:["误差项","其余没有解释的部分；标准误按市场聚类。"]};
+  const note=document.getElementById("eqNote");
+  document.querySelectorAll("#eq .t").forEach(s=>{const f=()=>{const [h,b]=E[s.dataset.e];note.innerHTML=`<b>${h}</b>${b}`;};s.addEventListener("mouseenter",f);s.addEventListener("focus",f);s.addEventListener("click",f);});
+})();
+
+/* ---------- aggressiveness index ---------- */
+(function(){
+  const D=[{t:"融资",i:"coin",v:0},{t:"投资",i:"cesim",v:0},{t:"生产",i:"inventory",v:0},{t:"营销定价",i:"beat",v:0},{t:"现金缓冲",i:"cash",v:0}];
+  const box=document.getElementById("dims"), meter=document.getElementById("meter"), read=document.getElementById("aggrRead");
+  D.forEach((d,i)=>{const r=document.createElement("div");r.className="dim";r.innerHTML=`${icon(d.i,"ico")}<label for="dim${i}">${d.t}</label><input id="dim${i}" type="range" min="-2" max="2" step="0.1" value="0"><output>0.0</output>`;
+    const inp=r.querySelector("input"),out=r.querySelector("output");inp.addEventListener("input",()=>{d.v=+inp.value;out.textContent=(d.v>0?"+":"")+d.v.toFixed(1);draw();});box.appendChild(r);});
+  function draw(){
+    const avg=D.reduce((a,d)=>a+d.v,0)/D.length;
+    meter.innerHTML="";
+    const x0=20,x1=380,mid=200,ymid=60;
+    const grad=el("defs",{},meter);const lg=el("linearGradient",{id:"mg",x1:0,x2:1},grad);el("stop",{offset:"0","stop-color":"#2F6F9F","stop-opacity":".5"},lg);el("stop",{offset:".5","stop-color":"#B9CBC3","stop-opacity":".3"},lg);el("stop",{offset:"1","stop-color":"#C7861A","stop-opacity":".55"},lg);
+    el("rect",{x:x0,y:ymid-8,width:x1-x0,height:16,rx:8,fill:"url(#mg)"},meter);
+    el("line",{x1:mid,x2:mid,y1:ymid-16,y2:ymid+16,stroke:"#5A716B"},meter);
+    const px=mid+avg/2*(x1-mid);
+    el("circle",{cx:px,cy:ymid,r:11,fill:avg>0.1?"#C7861A":avg<-0.1?"#2F6F9F":"#17322E",stroke:"#FFFFFF","stroke-width":3},meter);
+    const t1=el("text",{x:x0,y:ymid+38,"font-size":13,fill:"#2F6F9F"},meter);t1.textContent="更保守";
+    const t2=el("text",{x:x1,y:ymid+38,"font-size":13,fill:"#C7861A","text-anchor":"end"},meter);t2.textContent="更激进";
+    D.forEach((d,i)=>{const dx=mid+d.v/2*(x1-mid);el("line",{x1:dx,x2:dx,y1:ymid-20,y2:ymid-12,stroke:"#17322E","stroke-width":1.4,opacity:.5},meter);});
+    read.textContent=`合成指数 ${avg>0?"+":""}${avg.toFixed(2)}：`+(avg>0.3?"整体转向激进":avg<-0.3?"整体转向保守":"整体变化不大")+(D.some(d=>d.v>0.5)&&D.some(d=>d.v<-0.5)?"，但各维度方向不一致":"");
+  }
+  draw();
+})();
+
+/* ---------- course timeline ---------- */
+(function(){
+  const svg=document.getElementById("tl"), note=document.getElementById("tlNote");
+  const N=[
+   {d:"3 月 9–27 日",x:70,lab:"组队",ic:"colab",m:"组队、阅读材料；TREO 团队角色问卷和 Team Charter 第一部分（3 月 27 日）。角色分工的来源。"},
+   {d:"3 月 30 日",x:220,lab:"练习轮",ic:"start",m:"练习轮 1、2 和 CESIM 测验。可作为“第 0 期”的行为基线。"},
+   {d:"4 月 20–24 日",x:390,lab:"第 1 轮",ic:"charter",m:"Team Charter 第二部分：写下战略、目标和 KPI（原计划）；第 1 轮截止 4 月 24 日；Soft Skill 360 第一次。"},
+   {d:"4 月 27 日",x:560,lab:"第 2、3 轮",ic:"watershed",m:"同一天完成第 2、3 轮，并和教练分析第 1–3 轮。同日内反思时间很短。"},
+   {d:"4 月 27–30 日",x:720,lab:"调整 KPI",ic:"ref",m:"评估目标和 KPI、必要时调整：期望更新的直接记录；Soft Skill 360 第二次（4 月 30 日）。"},
+   {d:"5 月 4 日",x:880,lab:"第 4–6 轮",ic:"value",m:"同一天完成第 4、5、6 轮和第 6 轮分析；末轮团队满意度问卷。之后是 performance review。"}
+  ];
+  el("line",{x1:40,x2:1000,y1:110,y2:110,stroke:"#17322E","stroke-width":1.6},svg);
+  const nodes=[];
+  N.forEach((n,i)=>{
+    const g=el("g",{tabindex:0,role:"button","aria-label":n.d+" "+n.lab,style:"cursor:pointer"},svg);
+    el("circle",{cx:n.x,cy:110,r:22,fill:"#FFFFFF",stroke:"#17322E","stroke-width":1.6},g);
+    const u=el("svg",{x:n.x-12,y:98,width:24,height:24,viewBox:"0 0 32 32",fill:"none",stroke:"#17322E","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round"},g);el("use",{href:"#i-"+n.ic},u);
+    const t1=el("text",{x:n.x,y:62,"text-anchor":"middle","font-size":17,"font-family":"LXGW WenKai,KaiTi,serif",fill:"#17322E"},g);t1.textContent=n.lab;
+    const t2=el("text",{x:n.x,y:160,"text-anchor":"middle","font-size":12.5,fill:"#5A716B"},g);t2.textContent=n.d;
+    const go=()=>{nodes.forEach((c,k)=>{c.setAttribute("fill",k===i?"#17322E":"#FFFFFF");c.nextSibling.setAttribute("stroke",k===i?"#FFFFFF":"#17322E");});note.textContent=n.d+"："+n.m;};
+    g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+    nodes.push(g.querySelector("circle"));
+  });
+  const t=el("text",{x:40,y:198,"font-size":12.5,fill:"#6E4A7E"},svg);t.textContent="HEXACO、Staircase、投资性格的填写时间待确认；本设计把它们当作稳定特质，不依赖先后。";
+})();
+
+/* ---------- event chart ---------- */
+(function(){
+  const S={
+    stock:{t:"缺货 ≥ 5%",c:"#2F6F9F",v:[2,2,1,3,0,2],n:"<p><b class='kai' style='font-size:19px;font-weight:400'>缺货</b>：30 个团队-轮次里约 10 次，分布在各轮，事件时间有差异，适合做事件研究。</p><p style='color:var(--muted);font-size:14px'>按完整数据约 1,800 个团队-轮次粗略推算，约 600 次。</p>"},
+    group:{t:"集团现金触底",c:"#6E4A7E",v:[1,2,0,1,0,1],n:"<p><b class='kai' style='font-size:19px;font-weight:400'>集团口径的现金危机</b>：5 次（Roodt 第 1 轮，VZW 第 2、6 轮，Greis 第 2 轮，Orangeina 第 4 轮）。</p><p style='color:var(--muted);font-size:14px'>样本里能用作“首次事件”的只有 3 支队，要靠完整数据。也可以改用压力程度的连续指标。</p>"},
+    region:{t:"地区现金触底",c:"#C7861A",v:[5,5,5,3,1,2],n:"<p><b class='kai' style='font-size:19px;font-weight:400'>地区口径</b>：前三轮每支队都触发，太普遍，不能当事件。</p><p style='color:var(--muted);font-size:14px'>但“地区缺钱、集团不缺”说明现金在子公司之间放错了地方，这本身是决策质量的信号。</p>"}
+  };
+  const seg=document.getElementById("chartSeg"), svg=document.getElementById("chart"), note=document.getElementById("chartNote");
+  Object.entries(S).forEach(([k,s])=>{const b=document.createElement("button");b.type="button";b.dataset.k=k;b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="width:10px;height:10px;border-radius:2px;background:${s.c};display:inline-block"></i>${s.t}`;b.addEventListener("click",()=>show(k));seg.appendChild(b);});
+  const L=50,R=580,T=20,B=230,bw=48,y=v=>B-(B-T)*v/5;
+  function show(k){
+    seg.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.k===k)));
+    const s=S[k];svg.innerHTML="";
+    [0,1,2,3,4,5].forEach(v=>{el("line",{x1:L,x2:R,y1:y(v),y2:y(v),stroke:v?"#B9CBC3":"#5A716B","stroke-width":v?.6:1,"stroke-dasharray":v?"3 4":""},svg);const t=el("text",{x:L-10,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"#5A716B"},svg);t.textContent=v;});
+    const tt=el("text",{x:L,y:12,"font-size":11.5,fill:"#5A716B"},svg);tt.textContent="团队数（满 5）";
+    s.v.forEach((v,i)=>{const cx=L+(i+.5)*(R-L)/6;
+      const r=el("rect",{x:cx-bw/2,y:y(v),width:bw,height:B-y(v),rx:4,fill:s.c,class:"bar"},svg);
+      const lab=el("text",{x:cx,y:y(v)-6,"text-anchor":"middle","font-size":13,fill:"#17322E"},svg);lab.textContent=v;
+      const xl=el("text",{x:cx,y:B+20,"text-anchor":"middle","font-size":12,fill:"#5A716B"},svg);xl.textContent="第"+(i+1)+"轮";});
+    note.innerHTML=s.n;
+  }
+  show("stock");
+})();
+
+/* ---------- todo ---------- */
+(function(){
+  const boxes=[...document.querySelectorAll("#todo input")], cnt=document.getElementById("todoCount");
+  const saved=JSON.parse(store.get("watershed-todo")||"{}");
+  const upd=()=>{const n=boxes.filter(b=>b.checked).length;cnt.textContent=`已完成 ${n} / ${boxes.length}`;};
+  boxes.forEach(b=>{b.checked=!!saved[b.dataset.id];b.addEventListener("change",()=>{saved[b.dataset.id]=b.checked;store.set("watershed-todo",JSON.stringify(saved));upd();});});
+  upd();
+})();
+
+/* ---------- side nav ---------- */
+(function(){
+  const links=[...document.querySelectorAll(".sidenav a")];
+  const secs=links.map(a=>document.querySelector(a.getAttribute("href")));
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id));}});},{rootMargin:"-40% 0px -55% 0px"});
+  secs.forEach(s=>s&&io.observe(s));
+})();
+})();
+</script>
+</body>
+</html>

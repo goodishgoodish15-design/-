@@ -8,8 +8,8 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
 <style>
 :root{
-  --paper:#EDF2EF;
-  --paper-2:#E2EAE6;
+  --paper:#FFFFFF;
+  --paper-2:#F3F6F5;
   --ink:#17322E;
   --muted:#5A716B;
   --contour:#B9CBC3;
@@ -33,13 +33,13 @@ a{color:var(--water)}
 .ico.lg{width:40px;height:40px}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#E6EEEA 0%,var(--paper) 100%)}
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
 .hero-inner{max-width:var(--wide);margin:0 auto;padding:56px 24px 28px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;align-items:end}
-.hero h1{font:400 clamp(64px,11vw,132px)/.95 var(--kai);margin:0;letter-spacing:.02em}
+.hero h1{font:400 clamp(34px,4.6vw,54px)/1.25 var(--kai);margin:0;letter-spacing:.01em}
+.hero .sub{font:400 clamp(16px,1.8vw,20px)/1.5 var(--kai);color:var(--muted);margin:12px 0 0}
 .hero .lede{font:400 20px/1.7 var(--kai);margin:18px 0 0;max-width:30em}
 .hero .meta{color:var(--muted);font-size:13px;margin-top:22px}
-.topo{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.55}
-.trail{position:relative;background:rgba(237,242,239,.72);border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px;backdrop-filter:blur(2px)}
+.trail{position:relative;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 14px 8px}
 .trail h2{font:400 17px/1.4 var(--kai);margin:2px 4px 6px}
 .trail .hint{font-size:12.5px;color:var(--muted);margin:0 4px 6px}
 #trailSvg{width:100%;height:auto;display:block}
@@ -259,10 +259,10 @@ footer{max-width:var(--wide);margin:0 auto;padding:24px;color:var(--muted);font-
 </nav>
 
 <header class="hero">
-  <svg class="topo" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" id="topo"></svg>
   <div class="hero-inner">
     <div>
-      <h1>分水岭</h1>
+      <h1>领导者特质如何塑造企业的财务轨迹</h1>
+      <p class="sub">基于 CESIM 商业模拟中分水岭事件与决策转向的研究</p>
       <p class="lede">五支团队从同一个起点出发。某一轮的一次现金危机、一次缺货或一次超预期，让它们走上了不同的财务轨迹。这篇论文要回答：转向是怎么发生的，领导者的性格在其中起了什么作用。</p>
       <p class="meta">KU Leuven 硕士论文研究思路 · CESIM 商业模拟 × coLAB 人格测评 · 2026 年 12 月 3 日整理，供自己理解与记忆</p>
     </div>
@@ -511,7 +511,7 @@ footer{max-width:var(--wide);margin:0 auto;padding:24px;color:var(--muted);font-
 <!-- recap -->
 <section id="recap">
   <div class="recap">
-    <svg class="topo-r" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#EDF2EF"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="12"/></g></svg>
+    <svg class="topo-r" viewBox="0 0 200 200" aria-hidden="true"><g fill="none" stroke="#FFFFFF"><circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="70"/><circle cx="100" cy="100" r="50"/><circle cx="100" cy="100" r="30"/><circle cx="100" cy="100" r="12"/></g></svg>
     <h2>一段话复述</h2>
     <p>在 CESIM 里，所有团队拿着同样的资源进入同一个市场，这让“人”成了最主要的差异来源。前几轮里，有的团队现金被压到下限，有的遇到需求远超产能，有的业绩远超同行，这些就是分水岭。我观察每支队在事件之后的融资、投资、生产和营销决策，和它事件前的自己相比，是变得更激进还是更保守。</p>
     <p>理论上，坏消息可能带来恐惧和收缩，也可能带来赌一把的回本冲动；好消息可能带来理性扩张，也可能带来过度自信。特质激活理论告诉我，性格差异恰恰在这些时刻显露出来，所以我用领导者的 HEXACO 人格去解释谁往哪边转、转了多少。最后，我用后续的 ROA 和股东回报判断，哪种转向是对的。现实中，Billett 和 Qian 的收购研究、Guiso 等人的危机研究，都说明这套机制不是模拟里独有的。</p>
@@ -571,20 +571,6 @@ const el=(tag,attrs={},parent)=>{const n=document.createElementNS(NS,tag);for(co
 const icon=(id,cls="ico")=>`<svg class="${cls}" viewBox="0 0 32 32" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
-/* ---------- topo background ---------- */
-(function(){
-  const s=document.getElementById("topo");
-  for(let i=0;i<16;i++){
-    const y=40+i*30, a=18+i*1.5;
-    let d=`M-20 ${y}`;
-    for(let x=0;x<=1240;x+=40){
-      const yy=y+Math.sin((x/180)+i*.55)*a*.6+Math.cos((x/97)-i*.3)*a*.35;
-      d+=` L${x} ${yy.toFixed(1)}`;
-    }
-    el("path",{d,fill:"none",stroke:i%4===0?"#9DB5AC":"#B9CBC3","stroke-width":i%4===0?1.1:.7},s);
-  }
-})();
-
 /* ---------- hero trajectories ---------- */
 const TEAMS=[
  {name:"McKernon Motors",c:"#3E7D5A",d:[[1,29.3,8248239,0],[2,26.8,3014362,.11],[3,19.3,765527,0],[4,22.0,10904630,0],[5,20.1,11447235,0],[6,19.3,10273029,0]],
@@ -614,8 +600,8 @@ const TEAMS=[
     const g=el("g",{"data-i":i},marks);
     tm.d.forEach(([r,v,cash,so])=>{
       const cx=x(r),cy=y(v);
-      if(cash===6000) el("path",{d:`M${cx} ${cy-8}l7 7-7 7-7-7z`,fill:"#6E4A7E",stroke:"#EDF2EF","stroke-width":1.5},g);
-      if(so>=.05) el("path",{d:`M${cx+9} ${cy-12}c0 0-4.5 5-4.5 7.5a4.5 4.5 0 0 0 9 0c0-2.5-4.5-7.5-4.5-7.5z`,fill:"#2F6F9F",stroke:"#EDF2EF","stroke-width":1.2},g);
+      if(cash===6000) el("path",{d:`M${cx} ${cy-8}l7 7-7 7-7-7z`,fill:"#6E4A7E",stroke:"#FFFFFF","stroke-width":1.5},g);
+      if(so>=.05) el("path",{d:`M${cx+9} ${cy-12}c0 0-4.5 5-4.5 7.5a4.5 4.5 0 0 0 9 0c0-2.5-4.5-7.5-4.5-7.5z`,fill:"#2F6F9F",stroke:"#FFFFFF","stroke-width":1.2},g);
     });
     const b=document.createElement("button");b.type="button";b.setAttribute("aria-pressed","false");b.innerHTML=`<i style="background:${tm.c}"></i>${tm.name}`;b.addEventListener("click",()=>select(i));key.appendChild(b);
   });
@@ -734,7 +720,7 @@ const FACETS=[
   const segs=[];
   FACETS.forEach((f,i)=>{
     const [x1,y1]=pt(i-.5,R),[x2,y2]=pt(i+.5,R);
-    const p=el("path",{d:`M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z`,class:"facet",fill:f.pre?"rgba(110,74,126,.14)":"rgba(90,113,107,.07)",stroke:"#EDF2EF","stroke-width":2,tabindex:0,role:"button","aria-label":f.n},svg);
+    const p=el("path",{d:`M${cx} ${cy}L${x1} ${y1}A${R} ${R} 0 0 1 ${x2} ${y2}Z`,class:"facet",fill:f.pre?"rgba(110,74,126,.14)":"rgba(90,113,107,.07)",stroke:"#FFFFFF","stroke-width":2,tabindex:0,role:"button","aria-label":f.n},svg);
     segs.push(p);
     const [lx,ly]=pt(i,R+24);
     const t=el("text",{x:lx,y:ly+5,"text-anchor":"middle","font-size":15,"font-family":"LXGW WenKai,KaiTi,serif",fill:"#17322E","pointer-events":"none"},svg);t.textContent=f.k+" "+f.n;
@@ -811,7 +797,7 @@ const STEPS=[
     el("rect",{x:x0,y:ymid-8,width:x1-x0,height:16,rx:8,fill:"url(#mg)"},meter);
     el("line",{x1:mid,x2:mid,y1:ymid-16,y2:ymid+16,stroke:"#5A716B"},meter);
     const px=mid+avg/2*(x1-mid);
-    el("circle",{cx:px,cy:ymid,r:11,fill:avg>0.1?"#C7861A":avg<-0.1?"#2F6F9F":"#17322E",stroke:"#EDF2EF","stroke-width":3},meter);
+    el("circle",{cx:px,cy:ymid,r:11,fill:avg>0.1?"#C7861A":avg<-0.1?"#2F6F9F":"#17322E",stroke:"#FFFFFF","stroke-width":3},meter);
     const t1=el("text",{x:x0,y:ymid+38,"font-size":13,fill:"#2F6F9F"},meter);t1.textContent="更保守";
     const t2=el("text",{x:x1,y:ymid+38,"font-size":13,fill:"#C7861A","text-anchor":"end"},meter);t2.textContent="更激进";
     D.forEach((d,i)=>{const dx=mid+d.v/2*(x1-mid);el("line",{x1:dx,x2:dx,y1:ymid-20,y2:ymid-12,stroke:"#17322E","stroke-width":1.4,opacity:.5},meter);});
@@ -835,11 +821,11 @@ const STEPS=[
   const nodes=[];
   N.forEach((n,i)=>{
     const g=el("g",{tabindex:0,role:"button","aria-label":n.d+" "+n.lab,style:"cursor:pointer"},svg);
-    el("circle",{cx:n.x,cy:110,r:22,fill:"#EDF2EF",stroke:"#17322E","stroke-width":1.6},g);
+    el("circle",{cx:n.x,cy:110,r:22,fill:"#FFFFFF",stroke:"#17322E","stroke-width":1.6},g);
     const u=el("svg",{x:n.x-12,y:98,width:24,height:24,viewBox:"0 0 32 32",fill:"none",stroke:"#17322E","stroke-width":1.8,"stroke-linecap":"round","stroke-linejoin":"round"},g);el("use",{href:"#i-"+n.ic},u);
     const t1=el("text",{x:n.x,y:62,"text-anchor":"middle","font-size":17,"font-family":"LXGW WenKai,KaiTi,serif",fill:"#17322E"},g);t1.textContent=n.lab;
     const t2=el("text",{x:n.x,y:160,"text-anchor":"middle","font-size":12.5,fill:"#5A716B"},g);t2.textContent=n.d;
-    const go=()=>{nodes.forEach((c,k)=>{c.setAttribute("fill",k===i?"#17322E":"#EDF2EF");c.nextSibling.setAttribute("stroke",k===i?"#EDF2EF":"#17322E");});note.textContent=n.d+"："+n.m;};
+    const go=()=>{nodes.forEach((c,k)=>{c.setAttribute("fill",k===i?"#17322E":"#FFFFFF");c.nextSibling.setAttribute("stroke",k===i?"#FFFFFF":"#17322E");});note.textContent=n.d+"："+n.m;};
     g.addEventListener("click",go);g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
     nodes.push(g.querySelector("circle"));
   });
